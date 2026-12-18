@@ -1,0 +1,6 @@
+Chars 0 - 42 [From~Stdlib~Require~Import~Ari...] 0.274 secs (0.18u,0.085s)
+Chars 43 - 89 [Require~Import~Mini.Base~Mini....] 0.064 secs (0.047u,0.009s)
+Chars 91 - 139 [Lemma~top~:~forall~n,~double~(...] 0.001 secs (0.u,0.s)
+Chars 140 - 146 [Proof.] 0. secs (0.u,0.s)
+Chars 147 - 188 [intro~n;~rewrite~left_sum,~lef...] 0.005 secs (0.u,0.004s)
+Chars 189 - 193 [Qed.] 0.002 secs (0.002u,0.s)

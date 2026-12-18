@@ -1,0 +1,29 @@
+modules: 4   total work: 7.9 s
+time by proof terminator: Qed 7 s (83.8 %) ; other 1 s (16.2 %)
+
+critical path: 7.5 s over 3 modules (96 % of the work)
+  largest on the path: Left:7 Base:1 Top:0
+with -vos (proofs ended by Qed skipped; upper bound):
+  work 1.3 s (-83.8 %), critical path 1.0 s
+  still slow under -vos on its path: Top:0 Base:0 Right:0
+
+make -jN (list scheduling, longest remaining path first):
+      N     normal (s)      with -vos    lower bound
+      1            7.9            1.3            7.9
+      2            7.5            1.0            7.5
+      4            7.5            1.0            7.5
+  -j2 -> -j4 gains less than 2 %: the build is bounded by its critical path past -j2.
+
+slowest sentences (seconds, module, characters, terminator of the enclosing proof, sentence << statement):
+      3.5 s  Left                     270-274  Qed      Qed.  <<  Lemma left_slow : Z.of_nat (fold_left Nat.add (seq 0 1000) 0) = 499500%Z. Proof. vm_comput
+      2.7 s  Left                     245-269  Qed      vm_compute; reflexivity.  <<  Lemma left_slow : Z.of_nat (fold_left Nat.add (seq 0 1000) 0) = 499500%Z. Proof. vm_comput
+      0.3 s  Base                     0-49  other    From Stdlib Require Import Ari...  <<  From Stdlib Require Import Arith Lia List ZArith. Definition double (n : nat) := n + n.
+      0.3 s  Left                     0-49  other    From Stdlib Require Import Ari...  <<  From Stdlib Require Import Arith Lia List ZArith. Require Import Mini.Base. Lemma left_su
+      0.3 s  Top                      0-42  other    From Stdlib Require Import Ari...  <<  From Stdlib Require Import Arith Lia List. Require Import Mini.Base Mini.Left Mini.Right.
+      0.2 s  Right                    0-42  other    From Stdlib Require Import Ari...  <<  From Stdlib Require Import Arith Lia List. Require Import Mini.Base. Lemma right_sum : fo
+      0.2 s  Base                     304-308  Qed      Qed.  <<  Lemma base_slow : Z.of_nat (fold_left Nat.add (seq 0 300) 0) = 44850%Z. Proof. vm_compute;
+      0.1 s  Base                     279-303  Qed      vm_compute; reflexivity.  <<  Lemma base_slow : Z.of_nat (fold_left Nat.add (seq 0 300) 0) = 44850%Z. Proof. vm_compute;
+      0.1 s  Right                    43-68  other    Require Import Mini.Base.  <<  From Stdlib Require Import Arith Lia List. Require Import Mini.Base. Lemma right_sum : fo
+      0.1 s  Top                      43-89  other    Require Import Mini.Base Mini....  <<  From Stdlib Require Import Arith Lia List. Require Import Mini.Base Mini.Left Mini.Right.
+      0.0 s  Right                    139-166  Qed      intros; unfold double; lia.  <<  Lemma right_sum : forall n m, double (n + m) = 2 * n + 2 * m. Proof. intros; unfold double
+      0.0 s  Left                     164-237  other    Lemma left_slow : Z.of_nat (fo...  <<  Lemma left_sum : forall n, double n = 2 * n. Proof. intro n; unfold double; lia. Qed. Lem
