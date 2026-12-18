@@ -1,0 +1,14 @@
+scratch/
+__pycache__/
+build/
+dist/
+*.egg-info/
+*.out/
+smt-scaling.out/
+*.vo
+*.vos
+*.vok
+*.glob
+.*.aux
+*.beautified
+*.required_vo

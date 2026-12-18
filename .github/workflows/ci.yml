@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Unit tests (Python ${{ matrix.python }})
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Install
+        run: python -m pip install .
+      - name: Console command
+        run: rocq-buildspeed --version
+      - name: Python tests
+        run: python -m unittest -v tests.test_rocq_buildspeed
+      - name: Shell script tests
+        run: python -m unittest -v tests.test_rocqchk_par
+      - name: Example
+        run: |
+          rocq-buildspeed report examples/mini --cores 2 -j 1,2,4 > example.out
+          diff example.out examples/mini/expected-report.txt
+
+  shell:
+    name: Shell scripts
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - name: Syntax
+        run: bash -n scripts/rocqchk-par.sh scripts/smt-scaling.sh
+      - name: ShellCheck
+        run: shellcheck scripts/*.sh
+
+  package:
+    name: Package
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Build sdist and wheel
+        run: |
+          python -m pip install build twine
+          python -m build
+      - name: Check metadata
+        run: python -m twine check --strict dist/*
