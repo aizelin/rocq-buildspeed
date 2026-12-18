@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+title: "rocq-buildspeed"
+abstract: "Find where the time of a Rocq build goes and what would speed it up: critical path, -vos estimate, make -jN simulation, parallel rocqchk and an SMT scaling measurement."
+authors:
+  - name: "The rocq-buildspeed Authors"
+version: "0.1.0"
+date-released: "2026-12-18"
+license: Apache-2.0
+repository-code: "https://github.com/aizelin/rocq-buildspeed"
+url: "https://github.com/aizelin/rocq-buildspeed"
+keywords:
+  - rocq
+  - coq
+  - proof-assistant
+  - build-performance
+  - critical-path
+  - parallel-checking
+  - formal-methods
