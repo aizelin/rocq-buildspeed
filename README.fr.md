@@ -28,15 +28,9 @@ Les réponses viennent des fichiers de temps d'un build déjà fait.
 
 Bibliothèque standard de Python et scripts shell, rien d'autre.
 
-```mermaid
-flowchart LR
-  T["Fichiers de temps<br/>d'un build antérieur"] --> R(["rocq-buildspeed report"])
-  D["Liste des dépendances"] --> R
-  R --> A["Travail total<br/>et chemin critique"]
-  R --> B["make -jN,<br/>simulé"]
-  R --> C["Gain de -vos,<br/>borne haute"]
-  R --> E["Phrases<br/>les plus lentes"]
-```
+<p align="center">
+  <img alt="rocq-buildspeed lit les fichiers de temps et les dépendances d'une compilation Rocq passée, sans rien compiler, et donne le chemin critique, un make -jN simulé, une borne haute du gain avec -vos et les phrases les plus lentes ; deux scripts lancent rocqchk en parallèle et mesurent le gain des cœurs" src="docs/img/how-it-works.fr.svg" width="640">
+</p>
 
 Sur le projet pour lequel il a été écrit (environ 150 modules), le chemin critique faisait 87 % du travail de la chaîne
 principale : plus de 3 tâches en parallèle n'y servaient à rien. Le détail, et ce qui est mesuré ou seulement déduit :

@@ -28,15 +28,9 @@ Answers from the timing files of a build you already ran.
 
 Python standard library and shell scripts only.
 
-```mermaid
-flowchart LR
-  T["Timing files<br/>of an earlier build"] --> R(["rocq-buildspeed report"])
-  D["Dependency list"] --> R
-  R --> A["Total work<br/>and critical path"]
-  R --> B["make -jN,<br/>simulated"]
-  R --> C["-vos gain,<br/>upper bound"]
-  R --> E["Slowest<br/>sentences"]
-```
+<p align="center">
+  <img alt="rocq-buildspeed reads the timing files and dependency list of an earlier Rocq build, without compiling anything, and reports the critical path, a simulated make -jN, an upper bound of the -vos gain and the slowest sentences; two shell scripts run rocqchk in parallel and measure core scaling" src="docs/img/how-it-works.en.svg" width="640">
+</p>
 
 On the project it was written for (about 150 modules), the critical path was 87 % of the work of the main chain, so more
 than 3 jobs was useless there. Details, and what was measured or only deduced: [docs/findings.md](docs/findings.md).
