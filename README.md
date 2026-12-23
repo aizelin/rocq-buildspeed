@@ -1,8 +1,24 @@
+<div align="center">
+
 # rocq-buildspeed
 
-Where does the time of a Rocq build go, and what would speed it up?
+[Français](README.fr.md) · **English**
 
-Three small tools, standard library and POSIX shell only:
+**Where does the time of a Rocq build go, and what would speed it up?**<br/>
+Answers from the timing files of a build you already ran.
+
+[![CI](https://github.com/aizelin/rocq-buildspeed/actions/workflows/ci.yml/badge.svg)](https://github.com/aizelin/rocq-buildspeed/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-283272)](pyproject.toml)
+![Python dependencies: none](https://img.shields.io/badge/python%20dependencies-none-2e7d32)
+
+[At a glance](#at-a-glance) · [Install](#install) · [Quick start](#quick-start) · [Parallel `rocqchk`](#parallel-rocqchk) · [Measuring SMT on your machine](#measuring-smt-on-your-machine) · [Limits](#limits) · [Tests](#tests) · [Contributing](#contributing)
+
+</div>
+
+---
+
+## At a glance
 
 | Tool | What it does |
 |---|---|
@@ -10,7 +26,20 @@ Three small tools, standard library and POSIX shell only:
 | `scripts/rocqchk-par.sh` | Runs `rocqchk` (the independent kernel checker) on several libraries at once, largest first, within a memory budget. Same output and exit status as a sequential loop. |
 | `scripts/smt-scaling.sh` | Measures, with your own workload, what extra cores and SMT threads really give you (1, 2, 3 cores, 6 threads), so that `-jN` and the parallel checker are sized on data. |
 
-Measured results on a real 150-module project are in [docs/findings.md](docs/findings.md).
+Python standard library and shell scripts only.
+
+```mermaid
+flowchart LR
+  T["Timing files<br/>of an earlier build"] --> R(["rocq-buildspeed report"])
+  D["Dependency list"] --> R
+  R --> A["Total work<br/>and critical path"]
+  R --> B["make -jN,<br/>simulated"]
+  R --> C["-vos gain,<br/>upper bound"]
+  R --> E["Slowest<br/>sentences"]
+```
+
+On the project it was written for (about 150 modules), the critical path was 87 % of the work of the main chain, so more
+than 3 jobs was useless there. Details, and what was measured or only deduced: [docs/findings.md](docs/findings.md).
 
 ## Install
 
@@ -102,4 +131,20 @@ python -m unittest -v tests.test_rocq_buildspeed
 python3 -m unittest -v tests.test_rocqchk_par     # bash, no Rocq needed (stub checker)
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Licensed under the [Apache License 2.0](LICENSE).
+## See also
+
+[rocq-ledger](https://github.com/aizelin/rocq-ledger) skips rebuilds that are not needed, and
+[qed-bisect](https://github.com/aizelin/qed-bisect) finds the proof step behind a slow `Qed`.
+
+## Contributing
+
+Bug reports, timing files that the tool misreads, and patches are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md) and the
+[Code of Conduct](CODE_OF_CONDUCT.md). Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+## Citation
+
+If you use this tool in academic work, please cite it with the metadata in [CITATION.cff](CITATION.cff).
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
